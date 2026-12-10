@@ -46,6 +46,14 @@ export const Header: React.FC<HeaderProps> = ({
             <ul className="nav-links" role="list">
               <li>
                 <a
+                  href="#services"
+                  className={activeSection === 'services' ? 'active' : ''}
+                >
+                  Services
+                </a>
+              </li>
+              <li>
+                <a
                   href="#projects"
                   className={activeSection === 'projects' ? 'active' : ''}
                 >
@@ -154,6 +162,9 @@ export const Header: React.FC<HeaderProps> = ({
         >
           &#x2715;
         </button>
+        <a href="#services" onClick={closeMobileMenu}>
+          Services
+        </a>
         <a href="#projects" onClick={closeMobileMenu}>
           Projects
         </a>
