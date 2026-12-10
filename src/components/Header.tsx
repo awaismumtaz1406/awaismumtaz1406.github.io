@@ -1,17 +1,29 @@
 import React, { useState } from 'react';
+import type { ServiceFilter } from './Services';
 
 interface HeaderProps {
   theme: 'dark' | 'light';
   onToggleTheme: () => void;
   activeSection: string;
+  onSelectService: (filter: ServiceFilter) => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
   theme,
   onToggleTheme,
   activeSection,
+  onSelectService,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [servicesHovered, setServicesHovered] = useState(false);
+  const [servicesPinned, setServicesPinned] = useState(false);
+  const servicesOpen = servicesHovered || servicesPinned;
+  const closeServices = () => { setServicesHovered(false); setServicesPinned(false); };
+  const serviceLinks = [
+    { id: 'all', label: 'All Services' },
+    { id: 'website', label: 'Custom Web Development' },
+    { id: 'qa', label: 'SQA & Testing Audits' },
+  ] as const;
 
   const toggleMobileMenu = () => {
     const nextState = !mobileMenuOpen;
@@ -44,13 +56,20 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Zone 2: Navigation Links */}
           <nav aria-label="Primary Navigation">
             <ul className="nav-links" role="list">
-              <li>
-                <a
-                  href="#services"
-                  className={activeSection === 'services' ? 'active' : ''}
-                >
-                  Services
-                </a>
+              <li className="nav-service-menu" onMouseEnter={() => setServicesHovered(true)} onMouseLeave={() => setServicesHovered(false)}
+                onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) closeServices(); }}
+                onKeyDown={(event) => { if (event.key === 'Escape') { closeServices(); event.currentTarget.querySelector('button')?.focus(); } }}>
+                <button type="button" className={`nav-service-toggle${activeSection === 'services' ? ' active' : ''}`}
+                  aria-expanded={servicesOpen} aria-controls="desktop-service-menu" onClick={() => { if (servicesPinned) closeServices(); else setServicesPinned(true); }}>
+                  Services <span aria-hidden="true">▾</span>
+                </button>
+                {servicesOpen && (
+                  <ul id="desktop-service-menu" className="nav-service-dropdown">
+                    {serviceLinks.map((link) => (
+                      <li key={link.id}><a href="#services" onClick={() => { onSelectService(link.id); closeServices(); }}>{link.label}</a></li>
+                    ))}
+                  </ul>
+                )}
               </li>
               <li>
                 <a
@@ -160,9 +179,12 @@ export const Header: React.FC<HeaderProps> = ({
         >
           &#x2715;
         </button>
-        <a href="#services" onClick={closeMobileMenu}>
-          Services
-        </a>
+        <details className="mobile-service-menu">
+          <summary>Services <span aria-hidden="true">▾</span></summary>
+          {serviceLinks.map((link) => (
+            <a key={link.id} href="#services" onClick={() => { onSelectService(link.id); closeMobileMenu(); }}>{link.label}</a>
+          ))}
+        </details>
         <a href="#client-work" onClick={closeMobileMenu}>
           Client Work
         </a>
