@@ -3,7 +3,7 @@ import { PORTFOLIO } from './data/portfolio';
 import { ActiveCertModal, Project } from './types';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
-import { Services } from './components/Services';
+import { Services, type ServiceFilter } from './components/Services';
 import { ClientWork } from './components/ClientWork';
 import { Projects } from './components/Projects';
 import { Experience } from './components/Experience';
@@ -20,6 +20,7 @@ export const App: React.FC = () => {
     return saved === 'light' ? 'light' : 'dark';
   });
 
+  const [serviceFilter, setServiceFilter] = useState<ServiceFilter>('all');
   const [activeSection, setActiveSection] = useState<string>('hero');
   const [activeCertModal, setActiveCertModal] = useState<ActiveCertModal | null>(null);
   const [activeArchProject, setActiveArchProject] = useState<Project | null>(null);
@@ -86,6 +87,7 @@ export const App: React.FC = () => {
         theme={theme}
         onToggleTheme={handleToggleTheme}
         activeSection={activeSection}
+        onSelectService={setServiceFilter}
       />
 
       <main id="main">
@@ -93,7 +95,7 @@ export const App: React.FC = () => {
 
         <hr className="divider" />
 
-        <Services />
+        <Services filter={serviceFilter} onFilterChange={setServiceFilter} />
 
         <hr className="divider" />
 
@@ -129,7 +131,7 @@ export const App: React.FC = () => {
         />
       </main>
 
-      <Footer resumeUrl={PORTFOLIO.resumeUrl} />
+      <Footer resumeUrl={PORTFOLIO.resumeUrl} onSelectService={setServiceFilter} />
 
       <FloatingWhatsApp />
 
