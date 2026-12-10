@@ -28,26 +28,10 @@ export const PORTFOLIO: PortfolioData = {
 
   // ── High-Impact Quantitative Strip (4 Metrics) ─────────────
   heroMetrics: [
-    {
-      value:    '4',
-      label:    'Production Platforms',
-      sublabel: 'Deployed & active on Vercel',
-    },
-    {
-      value:    '3.50',
-      label:    'Academic CGPA',
-      sublabel: 'BS Software Engineering (UMT)',
-    },
-    {
-      value:    '3',
-      label:    'Industry Internships',
-      sublabel: 'QA, Mobile Testing & Community',
-    },
-    {
-      value:    '100%',
-      label:    'Verified On-Time Delivery',
-      sublabel: 'US Client Deliverable Benchmark',
-    },
+    { value: '4+', label: 'Production Platforms', sublabel: 'Live Web & AI Systems Deployed' },
+    { value: '100%', label: 'On-Time Delivery', sublabel: 'Verified US Client Benchmark' },
+    { value: 'Zero-Defect', label: 'QA Standard', sublabel: 'Manual & Selenium Test Coverage' },
+    { value: '< 1.2s', label: 'Load Performance', sublabel: 'SEO & Core Web Vitals Optimized' },
   ],
 
   // ── Client Work & Satisfaction (Featured Deliverables) ─────
