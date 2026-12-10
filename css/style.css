@@ -139,23 +139,23 @@ body {
 /* Layout Wrappers */
 .wrap {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1360px;
   margin-left: auto;
   margin-right: auto;
-  padding-left: 24px;
-  padding-right: 24px;
+  padding-left: clamp(24px, 3.5vw, 48px);
+  padding-right: clamp(24px, 3.5vw, 48px);
 }
 
 .section {
-  padding-top: 96px;
-  padding-bottom: 96px;
+  padding-top: 112px;
+  padding-bottom: 112px;
   position: relative;
 }
 
 @media (max-width: 768px) {
   .section {
-    padding-top: 64px;
-    padding-bottom: 64px;
+    padding-top: 80px;
+    padding-bottom: 80px;
   }
 }
 
@@ -1977,3 +1977,49 @@ body {
 @media (max-width: 768px) { .services-grid { grid-template-columns: 1fr; } .service-cta { align-self: stretch; } }
 @media (min-width: 992px) and (max-width: 1200px) { .nav-links { gap: 14px; } .nav-inner { gap: 16px; } }
 @media (max-width: 500px) { .nav-inner { gap: 8px; } .nav-actions { gap: 6px; } .nav-actions .btn { padding: 9px 10px; font-size: 12px; } .brand-name { font-size: 14px; } }
+/* Phase 3: wider agency layout, service packages and footer */
+.service-card { padding: clamp(32px, 3vw, 40px); }
+@media (min-width: 769px) {
+  .client-section-card, .secondary-project-card, .timeline-card, .leadership-card, .cert-badge-card { padding: 40px; }
+  .kpi-strip { padding: 32px; }
+}
+.service-filter { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin: -16px 0 32px; }
+.service-filter label { font-weight: 700; color: var(--text-primary); }
+.service-filter select { width: min(100%, 460px); min-width: 0; padding: 14px 38px 14px 16px; border: 1px solid var(--border-card); border-radius: var(--radius-md); background: var(--bg-surface-solid); color: var(--text-primary); font: 600 14px var(--font-sans); cursor: pointer; }
+.service-filter select:focus-visible, .nav-service-toggle:focus-visible, .agency-footer a:focus-visible { outline: 2px solid var(--accent-bronze); outline-offset: 4px; }
+.services-grid-detail { grid-template-columns: minmax(0, 1fr); }
+.service-package-detail { width: 100%; border-top: 1px solid var(--border-card); padding-top: 24px; margin: 0 0 24px; }
+.service-package-detail h4 { font: 600 22px var(--font-serif); margin-bottom: 16px; color: var(--text-primary); }
+.service-package-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.service-package, .sample-bug-report { background: var(--bg-card-sub); border: 1px solid var(--border-card); border-radius: var(--radius-md); padding: 24px; color: var(--text-secondary); min-width: 0; }
+.service-package h5, .sample-bug-report h5 { font-size: 17px; color: var(--text-primary); margin: 10px 0; }
+.service-package p, .sample-bug-report p { font-size: 14px; line-height: 1.65; margin-bottom: 10px; }
+.service-package-time { color: var(--accent-bronze); font: 600 12px var(--font-mono); }
+.service-package-stack { color: var(--text-primary); font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+.sample-bug-report { margin-top: 16px; }
+.service-estimate-note { color: var(--text-muted); font-size: 13px; margin-top: 16px; }
+.nav-service-menu { position: relative; }
+.nav-service-toggle { position: relative; border: 0; background: transparent; color: var(--text-secondary); font: 500 14px var(--font-sans); cursor: pointer; padding: 6px 0; white-space: nowrap; }
+.nav-service-toggle:hover, .nav-service-toggle.active { color: var(--text-primary); }
+.nav-service-toggle.active::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: var(--accent-bronze); }
+.nav-service-dropdown { position: absolute; top: 100%; left: -12px; width: max-content; min-width: 210px; padding: 8px; list-style: none; border: 1px solid var(--border-card); border-radius: var(--radius-md); background: var(--bg-surface-solid); box-shadow: var(--shadow-card); z-index: 102; }
+.nav-service-dropdown a { display: block; padding: 10px 12px; border-radius: var(--radius-sm); }
+.nav-service-dropdown a:hover, .nav-service-dropdown a:focus-visible { background: var(--bg-surface-hover); color: var(--text-primary); }
+.mobile-service-menu summary { display: flex; justify-content: space-between; color: var(--text-primary); cursor: pointer; padding: 8px 0; border-bottom: 1px solid var(--border-subtle); list-style: none; }
+.mobile-service-menu a { display: block; padding-left: 14px; font-size: 14px; }
+.mobile-nav { overflow-y: auto; visibility: hidden; }
+.mobile-nav.open { visibility: visible; }
+.agency-footer { padding: 80px 0 24px; background: var(--bg-surface); }
+.agency-footer-grid { display: grid; grid-template-columns: 1.25fr 1fr 1fr 1.25fr; gap: clamp(24px, 3vw, 44px); }
+.agency-footer-grid > * { min-width: 0; }
+.agency-footer-brand .brand-name { font: 600 26px var(--font-serif); }
+.agency-footer-brand p { margin: 16px 0; color: var(--text-secondary); line-height: 1.7; font-size: 14px; }
+.footer-availability { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid var(--border-card); border-radius: var(--radius-pill); color: var(--text-primary); font-size: 12px; background: var(--bg-card-sub); }
+.agency-footer h3 { color: var(--text-primary); font-size: 15px; font-weight: 700; margin-bottom: 18px; }
+.agency-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 13px; }
+.agency-footer a:not(.nav-brand) { color: var(--text-secondary); text-decoration: none; font-size: 14px; line-height: 1.55; overflow-wrap: anywhere; }
+.agency-footer a:hover { color: var(--text-primary); text-decoration: underline; text-underline-offset: 3px; }
+.agency-footer-bottom { margin-top: 48px; border-top: 1px solid var(--border-subtle); padding-top: 22px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 1100px) { .agency-footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .nav-links { display: none; } .hamburger { display: flex; } }
+@media (max-width: 768px) { .service-package-grid { grid-template-columns: 1fr; } .service-filter select { width: 100%; } .agency-footer { padding-top: 64px; } .service-card { padding: 24px; } }
+@media (max-width: 540px) { .agency-footer-grid { grid-template-columns: 1fr; } }
