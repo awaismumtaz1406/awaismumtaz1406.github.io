@@ -16,23 +16,23 @@ export const Hero: React.FC<HeroProps> = ({ metrics }) => {
           <div className="hero-content">
             <div className="badge-open">
               <span className="status-dot-pulse" aria-hidden="true"></span>
-              <span>Open to Full-Stack &amp; Frontend Opportunities</span>
+              <span>WEB DEVELOPMENT &amp; SQA STUDIO</span>
             </div>
 
             <h1 className="hero-heading">
-              Building Production Web Apps &amp; Intelligent AI Systems
+              Custom Websites Built to Scale. Tested for Zero Defects.
             </h1>
 
             <p className="hero-subtitle">
-              Full-Stack Software Engineer specializing in React 19, TypeScript, Node.js, and high-throughput Gemini API architectures. Crafting resilient user interfaces and measurable latency budgets.
+              From high-converting business websites and full-stack web apps to rigorous manual and automated SQA testing—I help founders and businesses launch fast, reliable digital products.
             </p>
 
             <div className="hero-cta-group">
-              <a href="#projects" className="btn btn-primary btn-lg">
-                View Flagship Systems
+              <a href="#services" className="btn btn-primary btn-lg">
+                Explore Services
               </a>
               <a href="#contact" className="btn btn-outline btn-lg">
-                Get In Touch
+                Get a Free Quote
               </a>
               <a
                 href="https://wa.me/923288421580?text=Hi%20Awais,%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20connect!"
