@@ -1,23 +1,37 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { SERVICE_INQUIRIES, whatsappInquiryUrl } from './Services';
 import { PersonalInfo } from '../types';
 
 interface ContactProps {
   personal: PersonalInfo;
-  resumeUrl: string;
+  resumeUrl?: string;
 }
 
-export const Contact: React.FC<ContactProps> = ({ personal, resumeUrl }) => {
+export const Contact: React.FC<ContactProps> = ({ personal }) => {
+  const [selectedService, setSelectedService] = useState<keyof typeof SERVICE_INQUIRIES>('website');
+  const choices = [
+    { id: 'website', label: 'Build a Website' },
+    { id: 'qa', label: 'SQA & Bug Audit' },
+    { id: 'package', label: 'Full-Stack + QA Package' },
+  ] as const;
   return (
     <section id="contact" className="section">
       <div className="wrap">
         <div className="contact-banner-card">
-          <h2>Let&#39;s Build Something Impactful</h2>
+          <h2>Let&#39;s Discuss Your Project</h2>
           <p>
-            Currently open to full-stack, frontend engineering, and machine learning roles. Whether you have a project in mind or want to connect, my inbox is open.
+            Have a website idea or an application that needs thorough QA testing? Let's discuss your project scope, timeline, and deliverables.
           </p>
+          <div className="service-selector" role="group" aria-label="Choose a service">
+            {choices.map((choice) => (
+              <button key={choice.id} type="button" className="service-pill" aria-pressed={selectedService === choice.id} onClick={() => setSelectedService(choice.id)}>
+                {choice.label}
+              </button>
+            ))}
+          </div>
           <div className="contact-social-bar">
             <a
-              href="https://wa.me/923288421580?text=Hi%20Awais,%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20connect!"
+              href={whatsappInquiryUrl(SERVICE_INQUIRIES[selectedService])}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-whatsapp-contact btn-lg"
@@ -48,9 +62,6 @@ export const Contact: React.FC<ContactProps> = ({ personal, resumeUrl }) => {
               className="btn btn-outline btn-lg"
             >
               GitHub
-            </a>
-            <a href={resumeUrl} download className="btn btn-outline btn-lg">
-              Download Resume (PDF)
             </a>
           </div>
         </div>

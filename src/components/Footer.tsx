@@ -1,11 +1,12 @@
 import React from 'react';
 
-export const Footer: React.FC = () => {
+export const Footer: React.FC<{ resumeUrl?: string }> = ({ resumeUrl = '/resume.pdf' }) => {
   return (
     <footer className="footer">
       <div className="wrap footer-inner">
         <p className="footer-copy">&copy; 2026 Awais Mumtaz. All rights reserved.</p>
         <div className="footer-social-icons">
+          <a href={resumeUrl} download className="footer-resume-link">Resume (PDF)</a>
           <a
             href="https://www.linkedin.com/in/awaismumtaz1406/"
             target="_blank"

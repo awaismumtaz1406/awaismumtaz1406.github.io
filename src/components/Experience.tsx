@@ -18,10 +18,10 @@ export const Experience: React.FC<ExperienceProps> = ({
     <section id="experience" className="section">
       <div className="wrap">
         <div className="sec-header">
-          <p className="sec-tag">Career &amp; Leadership</p>
-          <h2 className="sec-title">Work Experience &amp; Campus Leadership</h2>
+          <p className="sec-tag">Industry Track Record</p>
+          <h2 className="sec-title">Experience &amp; Leadership</h2>
           <p className="sec-subtitle">
-            Professional internships in software quality assurance, mobile test engineering, and developer advocacy, paired with university campus leadership.
+            Hands-on industry experience in software quality assurance, mobile test engineering, and developer advocacy, complemented by campus leadership.
           </p>
         </div>
 

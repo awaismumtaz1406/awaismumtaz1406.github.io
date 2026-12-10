@@ -7,8 +7,8 @@ interface ClientWorkProps {
 
 export const ClientWork: React.FC<ClientWorkProps> = ({ data }) => {
   return (
-    <section id="client-deliverables" className="section">
-      <div className="wrap">
+    <section id="client-work" className="section">
+      <div className="wrap" id="client-deliverables">
         <div className="sec-header">
           <p className="sec-tag">Client Deliverables</p>
           <h2 className="sec-title">Production Client Deliverables</h2>

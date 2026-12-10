@@ -56,7 +56,7 @@ export const Hero: React.FC<HeroProps> = ({ metrics }) => {
                 <img
                   src="assets/profile.jpg"
                   alt="Awais Mumtaz"
-                  className="hero-profile-img"
+                  className="hero-profile-img object-cover object-top"
                   onError={() => setImageError(true)}
                 />
               )}
@@ -70,10 +70,10 @@ export const Hero: React.FC<HeroProps> = ({ metrics }) => {
         </div>
 
         {/* High-Impact 4-Metric Tabular Strip */}
-        <div className="kpi-strip" aria-label="Key Performance Indicators">
+        <div className="kpi-strip" aria-label="Agency trust metrics">
           {metrics.map((m, idx) => (
             <div key={idx} className="kpi-item">
-              <span className="kpi-val tabular-nums">{m.value}</span>
+              <span className={`kpi-val tabular-nums${m.value.length > 8 ? ' kpi-val-long' : ''}`}>{m.value}</span>
               <span className="kpi-label">{m.label}</span>
               <span className="kpi-sublabel">{m.sublabel}</span>
             </div>

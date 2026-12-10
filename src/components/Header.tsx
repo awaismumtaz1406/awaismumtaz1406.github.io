@@ -54,18 +54,18 @@ export const Header: React.FC<HeaderProps> = ({
               </li>
               <li>
                 <a
-                  href="#projects"
-                  className={activeSection === 'projects' ? 'active' : ''}
+                  href="#client-work"
+                  className={activeSection === 'client-work' ? 'active' : ''}
                 >
-                  Projects
+                  Client Work
                 </a>
               </li>
               <li>
                 <a
-                  href="#client-deliverables"
-                  className={activeSection === 'client-deliverables' ? 'active' : ''}
+                  href="#projects"
+                  className={activeSection === 'projects' ? 'active' : ''}
                 >
-                  Client Work
+                  Projects
                 </a>
               </li>
               <li>
@@ -119,12 +119,10 @@ export const Header: React.FC<HeaderProps> = ({
             </button>
 
             <a
-              href="/resume.pdf"
+              href="#contact"
               className="btn btn-primary"
-              download
-              aria-label="Download Resume PDF"
             >
-              <span>&#x2193; Resume</span>
+              <span>Start a Project</span>
             </a>
 
             <button
@@ -165,11 +163,11 @@ export const Header: React.FC<HeaderProps> = ({
         <a href="#services" onClick={closeMobileMenu}>
           Services
         </a>
+        <a href="#client-work" onClick={closeMobileMenu}>
+          Client Work
+        </a>
         <a href="#projects" onClick={closeMobileMenu}>
           Projects
-        </a>
-        <a href="#client-deliverables" onClick={closeMobileMenu}>
-          Client Work
         </a>
         <a href="#experience" onClick={closeMobileMenu}>
           Experience
@@ -185,13 +183,12 @@ export const Header: React.FC<HeaderProps> = ({
         </a>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '16px' }}>
           <a
-            href="/resume.pdf"
-            download
+            href="#contact"
             className="btn btn-primary"
             onClick={closeMobileMenu}
             style={{ justifyContent: 'center' }}
           >
-            <span>&#x2193; Resume</span>
+            <span>Start a Project</span>
           </a>
         </div>
       </div>
