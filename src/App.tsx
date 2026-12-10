@@ -3,6 +3,7 @@ import { PORTFOLIO } from './data/portfolio';
 import { ActiveCertModal, Project } from './types';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
+import { Services } from './components/Services';
 import { ClientWork } from './components/ClientWork';
 import { Projects } from './components/Projects';
 import { Experience } from './components/Experience';
@@ -43,8 +44,9 @@ export const App: React.FC = () => {
       const scrollY = window.scrollY + 120;
       const sectionIds = [
         'hero',
+        'services',
+        'client-work',
         'projects',
-        'client-deliverables',
         'experience',
         'leadership',
         'certifications',
@@ -91,6 +93,10 @@ export const App: React.FC = () => {
 
         <hr className="divider" />
 
+        <Services />
+
+        <hr className="divider" />
+
         <ClientWork data={PORTFOLIO.clientWork} />
 
         <hr className="divider" />
@@ -120,11 +126,10 @@ export const App: React.FC = () => {
 
         <Contact
           personal={PORTFOLIO.personal}
-          resumeUrl={PORTFOLIO.resumeUrl}
         />
       </main>
 
-      <Footer />
+      <Footer resumeUrl={PORTFOLIO.resumeUrl} />
 
       <FloatingWhatsApp />
 
