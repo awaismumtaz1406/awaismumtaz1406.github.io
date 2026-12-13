@@ -50,7 +50,7 @@ export const Hero: React.FC<HeroProps> = ({ metrics }) => {
           </div>
 
           {/* Right Column: Profile Image Framing */}
-          <div className="hero-image-wrap">
+          <div className="hero-image-wrap hero-depth-scene">
             <div className="hero-photo-frame">
               {!imageError && (
                 <img
@@ -66,6 +66,8 @@ export const Hero: React.FC<HeroProps> = ({ metrics }) => {
                 </div>
               )}
             </div>
+            <span className="hero-depth-badge hero-depth-badge-top">React 19 · Full-Stack</span>
+            <span className="hero-depth-badge hero-depth-badge-bottom">Zero-Defect SQA</span>
           </div>
         </div>
 

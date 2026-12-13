@@ -27,7 +27,7 @@ export const Projects: React.FC<ProjectsProps> = ({
 
         <div className="projects-editorial-container">
           {/* 1. Flagship Hero Card: SalesMatrix Studio */}
-          <article className="flagship-hero-card" aria-label="Flagship Project: SalesMatrix Studio">
+          <article className="flagship-hero-card tactile-tilt" aria-label="Flagship Project: SalesMatrix Studio">
             {/* Left Column: Scope & Decisions */}
             <div className="flagship-left">
               <div>
@@ -109,7 +109,7 @@ export const Projects: React.FC<ProjectsProps> = ({
 
             <div className="secondary-projects-grid">
               {secondaryProjects.map((project, idx) => (
-                <article key={project.id} className="secondary-project-card">
+                <article key={project.id} className="secondary-project-card tactile-surface">
                   <div>
                     <p className="secondary-card-kicker">
                       0{idx + 2}. {project.categoryBadge}

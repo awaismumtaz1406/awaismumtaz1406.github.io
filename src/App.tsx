@@ -128,6 +128,7 @@ export const App: React.FC = () => {
 
         <Contact
           personal={PORTFOLIO.personal}
+          serviceFilter={serviceFilter}
         />
       </main>
 

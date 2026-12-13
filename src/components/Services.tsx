@@ -81,7 +81,7 @@ export const Services: React.FC<ServicesProps> = ({ filter, onFilterChange }) =>
       </div>
       <div className={`services-grid${filter !== 'all' ? ' services-grid-detail' : ''}`} aria-live="polite">
         {services.filter((service) => filter === 'all' || service.id === filter).map((service) => (
-          <article key={service.id} className="service-card">
+          <article key={service.id} className="service-card tactile-tilt">
             <div className="service-number" aria-hidden="true">{service.number}</div>
             <h3>{service.title}</h3>
             <p className="service-tagline">{service.tagline}</p>
@@ -118,6 +118,24 @@ export const Services: React.FC<ServicesProps> = ({ filter, onFilterChange }) =>
             <a className="btn btn-primary service-cta" href={whatsappInquiryUrl(SERVICE_INQUIRIES[service.id])} target="_blank" rel="noopener noreferrer">{filter === 'website' ? 'Get Website Quote ↗' : service.cta}</a>
           </article>
         ))}
+      </div>
+      <div className="delivery-process" aria-labelledby="process-title">
+        <p className="sec-tag">HOW WE DELIVER</p>
+        <h3 id="process-title">How We Deliver</h3>
+        <ol className="process-grid">
+          {[
+            ['01', 'Discovery & Scope', 'Define goals, pages, or QA test coverage in a 15-min call.'],
+            ['02', 'Architecture & Build', 'Rapid, modular development or automated Selenium test scripting.'],
+            ['03', 'Rigorous QA Sign-Off', 'Cross-device responsiveness, edge-case testing, and speed optimization.'],
+            ['04', 'Launch & Handoff', 'Production cloud deployment, documentation, and post-launch support.'],
+          ].map(([number, title, description]) => (
+            <li className="process-step" key={number}>
+              <span className="process-number">{number}</span>
+              <h4>{title}</h4>
+              <p>{description}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </div>
   </section>
