@@ -15,6 +15,14 @@ export const Certifications: React.FC<CertificationsProps> = ({
   const edu = education[0];
 
   const getCertIcon = (id: string) => {
+    if (id === 'd115c51c-f4bb-433f-91d0-af696c160506') {
+      return (
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+          <path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5" />
+        </svg>
+      );
+    }
     if (id === 'XM6Z75V7J34J') {
       return (
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
@@ -127,7 +135,7 @@ export const Certifications: React.FC<CertificationsProps> = ({
           {/* Verified Google Certifications */}
           <div className="certs-card-wrap">
             <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '22px', fontWeight: 600, color: 'var(--text-primary)', marginBottom: '20px' }}>
-              Google Verified AI Credentials
+              Verified Credentials
             </h3>
             <div className="certs-list">
               {certifications.map((cert) => (
@@ -139,7 +147,7 @@ export const Certifications: React.FC<CertificationsProps> = ({
                   <div className="cert-details">
                     <div className="cert-title-row">
                       <h4 className="cert-name">{cert.title}</h4>
-                      <span className="cert-verified-pill">&#x2713; Google Verified</span>
+                      <span className="cert-verified-pill">&#x2713; {cert.issuer === 'Google' ? 'Google Verified' : 'Harvard CS50 Verified'}</span>
                     </div>
                     <p className="cert-id">
                       Credential ID: <strong>{cert.id}</strong>
@@ -148,7 +156,14 @@ export const Certifications: React.FC<CertificationsProps> = ({
                       Issued {cert.date} &middot; {cert.issuer}
                     </p>
 
+                    {cert.summary && <p className="cert-date">{cert.summary}</p>}
+
                     <div>
+                      {cert.verificationUrl && (
+                        <>
+                          <a className="btn-view-cert" href={cert.verificationUrl} target="_blank" rel="noopener noreferrer">Verify Credential &#x2197;</a>{' '}
+                        </>
+                      )}
                       <button
                         type="button"
                         className="btn-view-cert"

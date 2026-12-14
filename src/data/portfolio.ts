@@ -395,6 +395,15 @@ contract GigFairEscrow {
 
   certifications: [
     {
+      id:     'd115c51c-f4bb-433f-91d0-af696c160506',
+      title:  'CS50x: Introduction to Computer Science',
+      issuer: 'Harvard University (CS50)',
+      date:   '2026',
+      file:   'assets/CS50x.pdf',
+      summary: 'Completed ten intensive problem sets (C, Python, SQL, HTML/CSS/JavaScript) and a full-stack final project, signed by Prof. David J. Malan.',
+      verificationUrl: 'https://cs50.harvard.edu/certificates/d115c51c-f4bb-433f-91d0-af696c160506',
+    },
+    {
       id:     'XM6Z75V7J34J',
       title:  'AI for App Building',
       issuer: 'Google',

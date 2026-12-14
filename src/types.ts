@@ -115,6 +115,8 @@ export interface CertificationItem {
   issuer: string;
   date: string;
   file: string;
+  summary?: string;
+  verificationUrl?: string;
 }
 
 export interface StatMetric {
