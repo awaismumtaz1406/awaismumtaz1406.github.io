@@ -16,15 +16,15 @@ export const Hero: React.FC<HeroProps> = ({ metrics }) => {
           <div className="hero-content">
             <div className="badge-open">
               <span className="status-dot-pulse" aria-hidden="true"></span>
-              <span>WEB DEVELOPMENT &amp; SQA STUDIO</span>
+              <span>AWAIS MUMTAZ · WEB DEVELOPMENT &amp; QA</span>
             </div>
 
             <h1 className="hero-heading">
-              Custom Websites Built to Scale. Tested for Zero Defects.
+              Portfolio websites, web apps and software testing
             </h1>
 
             <p className="hero-subtitle">
-              From high-converting business websites and full-stack web apps to rigorous manual and automated SQA testing—I help founders and businesses launch fast, reliable digital products.
+              I build portfolio sites for professionals and React apps for small teams. I also test sign-in, forms and mobile layouts, then show developers how to reproduce each issue.
             </p>
 
             <div className="hero-cta-group">
@@ -67,12 +67,12 @@ export const Hero: React.FC<HeroProps> = ({ metrics }) => {
               )}
             </div>
             <span className="hero-depth-badge hero-depth-badge-top">React 19 · Full-Stack</span>
-            <span className="hero-depth-badge hero-depth-badge-bottom">Zero-Defect SQA</span>
+            <span className="hero-depth-badge hero-depth-badge-bottom">Manual QA · Selenium</span>
           </div>
         </div>
 
         {/* High-Impact 4-Metric Tabular Strip */}
-        <div className="kpi-strip" aria-label="Agency trust metrics">
+        <div className="kpi-strip" aria-label="Selected skills and experience">
           {metrics.map((m, idx) => (
             <div key={idx} className="kpi-item">
               <span className={`kpi-val tabular-nums${m.value.length > 8 ? ' kpi-val-long' : ''}`}>{m.value}</span>
