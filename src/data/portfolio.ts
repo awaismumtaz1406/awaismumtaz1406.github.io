@@ -28,10 +28,10 @@ export const PORTFOLIO: PortfolioData = {
 
   // ── High-Impact Quantitative Strip (4 Metrics) ─────────────
   heroMetrics: [
-    { value: '4+', label: 'Production Platforms', sublabel: 'Live Web & AI Systems Deployed' },
-    { value: '100%', label: 'On-Time Delivery', sublabel: 'Verified US Client Benchmark' },
-    { value: 'Zero-Defect', label: 'QA Standard', sublabel: 'Manual & Selenium Test Coverage' },
-    { value: '< 1.2s', label: 'Load Performance', sublabel: 'SEO & Core Web Vitals Optimized' },
+    { value: 'React', label: 'Frontend', sublabel: 'Portfolio sites and dashboards' },
+    { value: 'REST', label: 'Backend', sublabel: 'Node.js and Django APIs' },
+    { value: 'QA', label: 'Testing', sublabel: 'Manual checks and Selenium' },
+    { value: 'AI', label: 'Integration', sublabel: 'Chatbots and data summaries' },
   ],
 
   // ── Client Work & Satisfaction (Featured Deliverables) ─────
@@ -61,249 +61,198 @@ export const PORTFOLIO: PortfolioData = {
   // ── Flagship & Featured Projects ───────────────────────────
   projects: [
     {
-      id:            'salesmatrix',
-      isFlagship:    true,
-      categoryBadge: 'FLAGSHIP ENTERPRISE BI',
-      title:         'SalesMatrix Studio',
-      badge:         'Enterprise BI & AI',
-      tags:          ['React 19', 'TypeScript', 'Tailwind CSS', 'Node.js', 'Supabase', 'Gemini API'],
-      description:   'Enterprise business intelligence dashboard converting multi-tenant transaction data into executive P&L views, dynamic pivot tables, and AI-driven financial briefings.',
-      live:          'https://sales-matrix-d6vfs6wuo-awais-mumtaz.vercel.app/',
-      github:        'https://github.com/awaismumtaz1406/SalesMatrix',
-      architecture: {
-        headline: 'Client-Side In-Memory OLAP Rollup & Gemini Structured Financial Briefings',
-        challenge: 'Aggregating 10,000+ multi-dimensional transactional records across quarters and SKU hierarchies caused noticeable UI freezes and dropped frames on the main thread during pivot grouping.',
-        decision: 'Engineered a dedicated Web Worker pipeline with bitwise memoized index rollups. The worker generates pre-aggregated cube slices and passes binary structured data to the main thread, keeping React rendering at a steady 60 FPS. Summaries are fed into Google Gemini with structured JSON schemas to produce concise executive financial briefings.',
-        systemPipeline: [
-          'Raw Stream Ingestion',
-          'Web Worker OLAP Cube',
-          'Dynamic Pivot Aggregator',
-          'Gemini JSON Briefing Engine',
-          'Virtual Grid Presentation',
+      "id": "salesmatrix",
+      "isFlagship": true,
+      "title": "SalesMatrix Studio",
+      "badge": "Sales analytics",
+      "categoryBadge": "SALES ANALYTICS",
+      "tags": [
+        "React",
+        "TypeScript",
+        "Node.js",
+        "Supabase",
+        "Gemini API"
+      ],
+      "description": "Turn a transaction CSV into pivot tables, profit and loss reports and AI summaries.",
+      "live": "https://sales-matrix-pi.vercel.app/",
+      "github": "https://github.com/awaismumtaz1406/SalesMatrix",
+      "architecture": {
+        "headline": "SalesMatrix Studio workflow",
+        "challenge": "How can a team compare sales across categories without rebuilding a spreadsheet?",
+        "decision": "Turn a transaction CSV into pivot tables, profit and loss reports and AI summaries.",
+        "systemPipeline": [
+          "Import CSV",
+          "Map columns",
+          "Group transactions",
+          "Review reports"
         ],
-        keyTradeoff: 'Trading initial worker spawn overhead (45ms) for butter-smooth 60 FPS main-thread interaction during complex multi-column pivot drilldowns.',
-        codeSnippet: {
-          language: 'typescript',
-          title: 'src/workers/olapRollup.worker.ts',
-          code: `// Offloading multi-dimensional aggregations to Web Worker
-export interface RollupCube {
-  dimensions: string[];
-  metrics: { revenue: number; grossMargin: number; ebitda: number };
-}
-
-self.onmessage = (e: MessageEvent<{ dataset: RawTx[]; groupBy: string[] }>) => {
-  const { dataset, groupBy } = e.data;
-  const cube = new Map<string, RollupCube>();
-
-  // Single-pass O(N) rollup reduction
-  for (let i = 0; i < dataset.length; i++) {
-    const tx = dataset[i];
-    const key = groupBy.map(dim => tx[dim]).join('::');
-    const existing = cube.get(key) || {
-      dimensions: groupBy.map(dim => String(tx[dim])),
-      metrics: { revenue: 0, grossMargin: 0, ebitda: 0 }
-    };
-    existing.metrics.revenue += tx.amount;
-    existing.metrics.grossMargin += (tx.amount - tx.cogs);
-    existing.metrics.ebitda += (tx.amount - tx.cogs - tx.opex);
-    cube.set(key, existing);
-  }
-
-  // Zero-copy transfer back to main React render loop
-  self.postMessage(Array.from(cube.values()));
-};`,
+        "keyTradeoff": "Check that totals stay consistent when the same records are grouped by product or by region.",
+        "codeSnippet": {
+          "language": "typescript",
+          "title": "Illustrative logic",
+          "code": "const total = rows.reduce((sum, row) => sum + row.revenue, 0);"
         },
-        metrics: [
-          { value: '< 180ms', label: 'Aggregation Latency', detail: 'On 10,000+ transaction rows' },
-          { value: '60 FPS', label: 'UI Thread Refresh', detail: 'Zero frame drop during pivot shifts' },
-          { value: '100%', label: 'Strict Schema Typings', detail: 'End-to-end typed OLAP contracts' },
-        ],
-      },
-    },
-    {
-      id:            'studysync-ai',
-      categoryBadge: 'AI COPILOT & REASONING AGENT',
-      title:         'StudySync AI',
-      badge:         'Academic Copilot & Slide RAG',
-      tags:          ['React', 'Node.js', 'Express', 'Supabase pgvector', 'Gemini API'],
-      description:   'Bilingual (Roman Urdu/English) academic assistant featuring lecture slide RAG with vector search, automated task scheduling, and deadline alerts.',
-      live:          'https://study-sync-ai-je9e.vercel.app/',
-      github:        'https://github.com/awaismumtaz1406/StudySync-Ai',
-      architecture: {
-        headline: 'Bilingual Roman Urdu / English Slide RAG via Supabase pgvector',
-        challenge: 'Pakistani students frequently query course materials in colloquial Roman Urdu ("sir ne slide 14 pe deadlocks ka kya solution bataya tha?"), causing naive English lexical and keyword search to fail completely.',
-        decision: 'Implemented Supabase pgvector with HNSW (Hierarchical Navigable Small World) indexing over 768-dimensional multilingual embeddings. The retriever computes cosine similarity over slide chunks, injects top-k context, and prompts Gemini to synthesize responses natively in Roman Urdu or English matching the student query mode.',
-        systemPipeline: [
-          'PDF Slide Parser',
-          'Multilingual Vectorization',
-          'Supabase pgvector (HNSW)',
-          'Cosine Proximity Matcher',
-          'Bilingual Gemini Synthesizer',
-        ],
-        keyTradeoff: 'Chose embedded pgvector in PostgreSQL over separate Pinecone/Milvus to preserve single ACID transactional boundary with student auth and deadline models.',
-        codeSnippet: {
-          language: 'sql',
-          title: 'supabase/migrations/match_slide_chunks.sql',
-          code: `-- High-performance cosine similarity vector retrieval with HNSW
-CREATE INDEX IF NOT EXISTS slide_embeddings_hnsw_idx 
-ON slide_chunks USING hnsw (embedding vector_cosine_ops);
-
-CREATE OR REPLACE FUNCTION match_slide_chunks(
-  query_embedding vector(768),
-  match_threshold float,
-  match_count int,
-  target_course_id uuid
-)
-RETURNS TABLE (
-  id uuid,
-  slide_number int,
-  content text,
-  similarity float
-)
-LANGUAGE plpgsql
-AS $$
-BEGIN
-  RETURN QUERY
-  SELECT
-    c.id,
-    c.slide_number,
-    c.content,
-    1 - (c.embedding <=> query_embedding) AS similarity
-  FROM slide_chunks c
-  WHERE c.course_id = target_course_id
-    AND 1 - (c.embedding <=> query_embedding) > match_threshold
-  ORDER BY c.embedding <=> query_embedding
-  LIMIT match_count;
-END;
-$$;`,
-        },
-        metrics: [
-          { value: '< 45ms', label: 'Vector Query Time', detail: 'HNSW index across 5,000+ slides' },
-          { value: '768', label: 'Embedding Dimensions', detail: 'Dense bilingual semantic vectors' },
-          { value: '2 Modes', label: 'Roman Urdu & English', detail: 'Context-adaptive natural synthesis' },
-        ],
-      },
-    },
-    {
-      id:            'churn-prediction',
-      categoryBadge: 'PREDICTIVE MACHINE LEARNING',
-      title:         'Customer Churn Prediction System',
-      badge:         'Machine Learning Analytics',
-      tags:          ['Machine Learning', 'Python', 'React', 'Scikit-Learn', 'REST API', 'Vercel'],
-      description:   'End-to-end predictive analytics web app assessing customer attrition risk using trained classification algorithms. Features interactive real-time parameter tuning, churn probability scoring, and key risk-factor visualizations.',
-      live:          'https://customer-churn-prediction-system-4lmui69xf-awais-mumtaz.vercel.app/',
-      github:        'https://github.com/awaismumtaz1406/customer-churn-prediction-System',
-      architecture: {
-        headline: 'Ensemble Classification with Real-Time SHAP Risk Attribution',
-        challenge: 'A single churn probability score gives retention teams no actionable clues. Without explaining which factors drove the score, proactive customer interventions remain guesswork.',
-        decision: 'Trained an optimized Random Forest classifier with SMOTE balance preprocessing. Deployed a lightweight inference endpoint that returns not just the probability percentage, but also exact feature contribution vectors (tenure, contract type, paperless billing) dynamically rendered into a risk breakdown.',
-        systemPipeline: [
-          'Feature Ingestion Form',
-          'StandardScaler Normalization',
-          'Ensemble Random Forest',
-          'Feature SHAP Vector Computation',
-          'Real-Time Risk Visualizer',
-        ],
-        keyTradeoff: 'Prioritized Random Forest with explicit feature importance over deeper black-box neural nets to guarantee total interpretability for customer success stakeholders.',
-        codeSnippet: {
-          language: 'python',
-          title: 'api/predict_churn.py',
-          code: `import numpy as np
-import joblib
-
-model = joblib.load('models/churn_rf_model.pkl')
-scaler = joblib.load('models/scaler.pkl')
-
-def predict_with_explanation(input_dict: dict):
-    # Vectorize and scale payload
-    features = np.array([[
-        input_dict['tenure'],
-        input_dict['monthly_charges'],
-        input_dict['total_charges'],
-        input_dict['contract_type_encoded'],
-        input_dict['tech_support_flag']
-    ]])
-    scaled = scaler.transform(features)
-    
-    # Probability and feature weight attribution
-    prob = float(model.predict_proba(scaled)[0][1])
-    feature_importances = model.feature_importances_
-    
-    return {
-        "churn_probability": round(prob * 100, 1),
-        "risk_tier": "High" if prob > 0.65 else ("Moderate" if prob > 0.35 else "Low"),
-        "key_risk_drivers": [
-            {"factor": "Contract Type", "impact": float(feature_importances[3])},
-            {"factor": "Tenure Duration", "impact": float(feature_importances[0])},
-            {"factor": "Monthly Charges", "impact": float(feature_importances[1])}
+        "metrics": [
+          {
+            "value": "CSV",
+            "label": "Input",
+            "detail": "Import CSV"
+          },
+          {
+            "value": "Pivot tables",
+            "label": "Processing",
+            "detail": "Map columns"
+          },
+          {
+            "value": "AI summaries",
+            "label": "Output",
+            "detail": "Review reports"
+          }
         ]
-    }`,
-        },
-        metrics: [
-          { value: '89.4%', label: 'ROC-AUC Accuracy', detail: 'Trained on 7,000+ telco profiles' },
-          { value: '< 110ms', label: 'Inference Latency', detail: 'Serverless REST endpoint response' },
-          { value: '100%', label: 'Attribution Transparency', detail: 'Zero black-box obscurity' },
-        ],
-      },
+      }
     },
     {
-      id:            'gigfair',
-      categoryBadge: 'WEB3 & DECENTRALIZED MARKETPLACE',
-      title:         'GigFair',
-      badge:         'Web3 & Freelance Escrow',
-      summary:       'Decentralized & Transparent Freelance Gig Marketplace',
-      tags:          ['React', 'Next.js / Node.js', 'Tailwind CSS', 'REST API', 'Smart Contracts / Web3', 'Vercel'],
-      description:   'Modern freelance collaboration and dispute-resolution platform engineered for fair milestone escrow, transparent contract handling, and direct client-talent communication.',
-      live:          'https://gig-fair-ashy.vercel.app/',
-      github:        'https://github.com/awaismumtaz1406/gig-fair',
-      architecture: {
-        headline: 'Deterministic Milestone Escrow State Machine & Arbitrated Settlement',
-        challenge: 'Traditional freelance platforms levy 20% commission tolls and hold escrow funds in opaque custody accounts, leaving freelancers vulnerable to arbitrary account suspensions.',
-        decision: 'Implemented an unhackable milestone escrow state machine. Client funds lock into the contract upon contract initiation. Milestone approvals trigger automated cryptographic payout release with zero intermediary toll. If a dispute triggers, mutual arbitration multisig gates fund disbursement.',
-        systemPipeline: [
-          'Milestone Specification',
-          'Client Escrow Deposit',
-          'Cryptographic Lock State',
-          'Work Delivery Verification',
-          'Dual-Signature Payout Release',
+      "id": "studysync-ai",
+      "title": "StudySync AI",
+      "badge": "Academic chatbot",
+      "categoryBadge": "ACADEMIC CHATBOT",
+      "tags": [
+        "React",
+        "Supabase",
+        "pgvector"
+      ],
+      "description": "Ask questions about lecture slides in English or Roman Urdu and review relevant material.",
+      "live": "https://study-sync-ai-je9e.vercel.app/",
+      "github": "https://github.com/awaismumtaz1406/StudySync-Ai",
+      "architecture": {
+        "headline": "StudySync AI workflow",
+        "challenge": "How can students find relevant passages in a long lecture deck?",
+        "decision": "Ask questions about lecture slides in English or Roman Urdu and review relevant material.",
+        "systemPipeline": [
+          "Upload slides",
+          "Index passages",
+          "Retrieve context",
+          "Answer a question"
         ],
-        keyTradeoff: 'Automated state machine locks eliminate platform risk and intermediary cuts, replacing arbitrary customer support ticket queues with immutable contract logic.',
-        codeSnippet: {
-          language: 'solidity',
-          title: 'contracts/GigFairEscrow.sol',
-          code: `// SPDX-License-Identifier: MIT
-pragma solidity ^0.8.20;
-
-contract GigFairEscrow {
-    enum State { Created, Funded, Delivered, Completed, Disputed, Refunded }
-    
-    struct Milestone {
-        uint256 amount;
-        State state;
-        bytes32 deliverableHash;
-    }
-    
-    // Optimistic escrow release with dual-signature authorization
-    function releaseMilestone(uint256 _milestoneId) external nonReentrant {
-        Milestone storage m = milestones[_milestoneId];
-        require(msg.sender == client || msg.sender == arbiter, "Unauthorized");
-        require(m.state == State.Delivered, "Milestone not delivered");
-        
-        m.state = State.Completed;
-        (bool sent, ) = freelancer.call{value: m.amount}("");
-        require(sent, "Ether transfer failed");
-        
-        emit MilestoneCompleted(_milestoneId, m.amount);
-    }
-}`,
+        "keyTradeoff": "Compare answers to the original slides and check how the assistant handles an unrelated question.",
+        "codeSnippet": {
+          "language": "typescript",
+          "title": "Illustrative logic",
+          "code": "const context = matches.map(match => match.content).join(\"\\\\n\");"
         },
-        metrics: [
-          { value: '0%', label: 'Platform Intermediary Fee', detail: 'Direct peer-to-peer settlement' },
-          { value: '100%', label: 'Immutable Audit Trail', detail: 'Cryptographic milestone history' },
-          { value: 'Instant', label: 'Payout Execution', detail: 'Zero waiting on payout clearance' },
-        ],
-      },
+        "metrics": [
+          {
+            "value": "Slides",
+            "label": "Input",
+            "detail": "Upload slides"
+          },
+          {
+            "value": "Vector search",
+            "label": "Processing",
+            "detail": "Index passages"
+          },
+          {
+            "value": "Bilingual Q&A",
+            "label": "Output",
+            "detail": "Answer a question"
+          }
+        ]
+      }
     },
+    {
+      "id": "churn-prediction",
+      "title": "Customer Churn Prediction System",
+      "badge": "ML demo",
+      "categoryBadge": "ML DEMO",
+      "tags": [
+        "Python",
+        "Scikit-learn"
+      ],
+      "description": "Explore a telecom churn prediction demo using customer account details.",
+      "live": "https://customer-churn-prediction-system-sage.vercel.app/",
+      "github": "https://github.com/awaismumtaz1406/customer-churn-prediction-System",
+      "architecture": {
+        "headline": "Customer Churn Prediction System workflow",
+        "challenge": "How can a user check a prediction using account and service details?",
+        "decision": "Explore a telecom churn prediction demo using customer account details.",
+        "systemPipeline": [
+          "Account details",
+          "Input validation",
+          "Model prediction"
+        ],
+        "keyTradeoff": "Check missing inputs and boundary values before interpreting the prediction.",
+        "codeSnippet": {
+          "language": "typescript",
+          "title": "Illustrative logic",
+          "code": "const validTenure = Number.isInteger(months) && months >= 0;"
+        },
+        "metrics": [
+          {
+            "value": "Forms",
+            "label": "Input",
+            "detail": "Account details"
+          },
+          {
+            "value": "Classification",
+            "label": "Processing",
+            "detail": "Input validation"
+          },
+          {
+            "value": "Prediction",
+            "label": "Output",
+            "detail": "Model prediction"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gigfair",
+      "title": "GigFair",
+      "badge": "Gig worker earnings",
+      "categoryBadge": "GIG WORKER EARNINGS",
+      "tags": [
+        "React",
+        "TypeScript",
+        "Django",
+        "MongoDB"
+      ],
+      "description": "Gig workers can track earnings, review pay discrepancies and submit evidence with a complaint.",
+      "live": "https://gig-fair-ashy.vercel.app/",
+      "github": "https://github.com/awaismumtaz1406/gig-fair",
+      "architecture": {
+        "headline": "GigFair workflow",
+        "challenge": "How can workers keep pay records and supporting evidence together?",
+        "decision": "Gig workers can track earnings, review pay discrepancies and submit evidence with a complaint.",
+        "systemPipeline": [
+          "Log earnings",
+          "Review pay",
+          "Record a complaint"
+        ],
+        "keyTradeoff": "Check that an earnings entry appears once and that a complaint keeps the correct supporting file.",
+        "codeSnippet": {
+          "language": "typescript",
+          "title": "Illustrative logic",
+          "code": "const hourlyRate = hours > 0 ? earnings / hours : null;"
+        },
+        "metrics": [
+          {
+            "value": "Earnings",
+            "label": "Input",
+            "detail": "Log earnings"
+          },
+          {
+            "value": "Pay review",
+            "label": "Processing",
+            "detail": "Review pay"
+          },
+          {
+            "value": "Complaints",
+            "label": "Output",
+            "detail": "Record a complaint"
+          }
+        ]
+      }
+    }
   ],
 
   // ── Work Experience ────────────────────────────────────────
@@ -314,8 +263,8 @@ contract GigFairEscrow {
       period:      'Aug 2026 – Sep 2026 (1 Month) | Remote / Lahore',
       description: 'Designed and executed Alpha, Beta, and functional test suites across production web applications. Authored automated Selenium testing scripts.',
       metric: {
-        value: '100%',
-        label: 'Auth & Navigation Test Coverage',
+        value: 'Selenium',
+        label: 'Sign-in and navigation checks',
       },
       bullets: [
         'Designed and executed Alpha, Beta, and functional test suites across production web applications.',
