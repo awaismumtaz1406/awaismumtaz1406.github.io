@@ -10,47 +10,37 @@ export const ClientWork: React.FC<ClientWorkProps> = ({ data }) => {
     <section id="client-work" className="section">
       <div className="wrap" id="client-deliverables">
         <div className="sec-header">
-          <p className="sec-tag">Client Deliverables</p>
-          <h2 className="sec-title">Production Client Deliverables</h2>
+          <p className="sec-tag">Client Work</p>
+          <h2 className="sec-title">Portfolio Website for a Machine Learning Engineer</h2>
           <p className="sec-subtitle">
-            Demonstrated track record of delivering production-ready frontend code, strict milestone execution, and verified client satisfaction.
+            I built this website for {data.client}, PhD, to bring his engineering projects, research, and publications together in one place.
           </p>
         </div>
 
         <div className="client-section-card">
           {/* Left: Project Scope & Engineering Highlights */}
           <div className="client-work-info">
-            <h3>{data.title}</h3>
+            <h3>{data.client}, PhD</h3>
             <p className="client-meta-line">
-              Client: {data.client} &mdash; {data.clientRole} ({data.period})
+              Machine Learning Engineer · {data.period}
             </p>
 
             <ul className="client-work-bullets">
-              {data.highlights.map((highlight, idx) => (
-                <li key={idx}>{highlight}</li>
-              ))}
+              <li>Featured projects give hiring teams a quick overview of Waseem’s engineering work.</li>
+              <li>Dedicated sections let research collaborators explore his technical interests and publications.</li>
+              <li>A separate learning page showcases certifications and professional development.</li>
             </ul>
 
-            {/* Tabular Client Impact Metrics */}
-            {data.metrics && (
-              <div className="client-metrics-row">
-                {data.metrics.map((m, idx) => (
-                  <div key={idx} className="client-metric-unit">
-                    <span className="client-metric-val tabular-nums">{m.value}</span>
-                    <span className="client-metric-lbl">{m.label}</span>
-                  </div>
-                ))}
-              </div>
-            )}
-
-            <a
-              href={data.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-primary"
-            >
-              <span>View Production Site &#x2197;</span>
-            </a>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'center' }}>
+              <a href="https://waseemraza844.github.io/portfolio/index.html"
+                target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+                <span>View live portfolio &#x2197;</span>
+              </a>
+              <a href={data.liveUrl} target="_blank" rel="noopener noreferrer"
+                style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: '4px' }}>
+                View certifications &#x2197;
+              </a>
+            </div>
           </div>
 
           {/* Right: Authentic Testimonial Box */}
