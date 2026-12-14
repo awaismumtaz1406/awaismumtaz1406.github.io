@@ -25,7 +25,7 @@ const services = [
   {
     id: 'qa', number: '02', title: 'Software Quality Assurance (SQA) & Testing Audits',
     tagline: 'Manual QA · Selenium Automation · Pre-Launch Audits',
-    description: 'Comprehensive defect detection, cross-browser/mobile testing, and automated regression suites to ensure zero critical bugs in production.',
+    description: 'I test key workflows across browsers and screen sizes, document bugs with screenshots and retest fixes.',
     deliverables: [
       'End-to-End Functional, Alpha/Beta & Regression Testing',
       'Automated Browser Test Scripts (Python & Selenium)',
